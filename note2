@@ -1,0 +1,352 @@
+Method 2: VS Code "Go to Definition"
+This is magic.
+Put cursor on:
+StudentForm
+Press:
+F12
+or
+Ctrl + Click
+VS Code jumps directly to the file.
+You can literally travel through the application.
+Professional developers do this constantly.
+
+
+
+
+Method 3: Search the Project
+Let's say you're wondering:
+Who uses StudentForm?
+Use:
+Ctrl + Shift + F
+Search:
+StudentForm
+VS Code shows:
+StudentsPage.jsx
+Now you know who imports it.
+
+
+
+
+
+
+Method 4: Ask Codex for a Dependency Map
+One of the best prompts:
+Analyze the project and create a dependency map.
+For each file show:
+- Imports
+- Exports
+- Parent file
+- Child files
+
+Represent the relationships as a tree.
+Example output:
+App.jsx
+│
+├── DashboardPage.jsx
+│
+└── StudentsPage.jsx
+    │
+    ├── StudentForm.jsx
+    │
+    └── StudentTable.jsx
+
+Beautiful.
+
+
+
+
+
+
+Method 5: Ask for Request Flow
+This is my favorite for MERN.
+Ask:
+Show the complete flow for creating a student.
+User Click
+↓
+React Component
+↓
+Axios Service
+↓
+Express Route
+↓
+Controller
+↓
+MongoDB
+
+Example:
+
+Create Button
+↓
+StudentForm.jsx
+↓
+studentService.js
+↓
+POST /students
+↓
+studentController.js
+↓
+StudentModel.js
+↓
+MongoDB
+
+Now you're seeing the whole system.
+
+
+
+
+Method 6: Generate a Project Graph
+Since Codex can access your project, ask:
+Analyze the codebase.
+Create:
+1. Component hierarchy
+2. Service hierarchy
+3. API flow
+4. Dependency graph
+Show which files communicate with each other.
+This is exactly the kind of thing AI is good at.
+The Real Answer
+When I join a new codebase, I don't try to understand all files.
+I find the entry
+For React:
+main.jsx
+↓
+App.jsx
+Then I follow the imports.
+Example:
+main.jsx
+↓
+App.jsx
+↓
+StudentsPage.jsx
+↓
+StudentTable.jsx
+
+That's the path the application takes.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+--------------------------------
+--------------------------------
+Terminal Commands Every Modern Developer Should Know
+
+Not 500 commands.
+
+Just the 20% that give 80% of the control.
+
+Navigation
+Current location
+pwd
+
+Where am I?
+
+List files
+ls
+
+Windows:
+
+dir
+Detailed listing
+ls -la
+
+Shows hidden files.
+
+Enter folder
+cd src
+Go back
+cd ..
+Project Structure
+Show tree
+tree
+
+Sometimes:
+
+tree src
+
+Amazing for understanding projects.
+
+Node / React
+Install dependencies
+npm install
+Install package
+npm install axios
+Remove package
+npm uninstall axios
+Start project
+npm run dev
+Build project
+npm run build
+Dependency Control
+See installed packages
+npm list --depth=0
+
+This is gold.
+
+Why package exists
+npm why axios
+
+One of my favorites.
+
+Shows:
+
+Who depends on axios?
+Check outdated packages
+npm outdated
+Git (Critical)
+
+You WILL use these.
+
+Status
+git status
+
+Probably the most used git command.
+
+See changes
+git diff
+
+This is huge with AI.
+
+Always check what changed.
+
+Add changes
+git add .
+Commit
+git commit -m "Add student CRUD frontend"
+History
+git log --oneline
+AI Supervision Commands
+
+These are the juicy ones.
+
+Search project
+
+Linux/Mac:
+
+grep -r "StudentForm" src
+
+Windows PowerShell:
+
+Get-ChildItem -Recurse | Select-String "StudentForm"
+
+Finds usage.
+
+Find file
+
+Linux/Mac:
+
+find . -name "*Student*"
+Open package.json quickly
+cat package.json
+
+Windows:
+
+type package.json
+See environment variables
+cat .env
+
+(If it exists)
+
+Process Control
+See running Node processes
+
+Windows:
+
+tasklist
+
+Linux/Mac:
+
+ps aux
+What uses port 5173?
+
+Windows:
+
+netstat -ano | findstr :5173
+
+Linux/Mac:
+
+lsof -i :5173
+Kill process
+
+Windows:
+
+taskkill /PID 1234 /F
+
+Linux/Mac:
+
+kill -9 1234
+
+Useful when Vite refuses to die 😂
+
+The AI-Era Developer Stack
+
+If I had to rank skills for 2026:
+
+Tier 1
+Git
+React
+APIs
+Databases
+Debugging
+Project Structure
+AI Supervision
+Tier 2
+Terminal
+Deployment
+Testing
+Authentication
+Tier 3
+Advanced Architecture
+Performance Tuning
+System Design
+The Most Important Command For AI Users
+
+Not kidding:
+
+git diff
+
+Why?
+
+Because AI can change:
+
+5 files
+50 files
+500 lines
+
+in seconds.
+
+Before AI:
+
+Developer wrote code
+↓
+Developer knew changes
+
+Now:
+
+AI wrote code
+↓
+Developer must inspect changes
+
+So if you're becoming an AI-assisted developer, get into the habit:
+
+Ask AI
+↓
+Review files
+↓
+git diff
+↓
+Understand changes
+↓
+Commit
+
+That's how you stay the rider.
