@@ -1,3 +1,4 @@
+import "../../styles/all.css";
 import { useState } from "react";
 import { LoaderCircle, Save } from "lucide-react";
 
@@ -22,6 +23,7 @@ function AttendanceForm({ initialRecord, isSaving, onCancel, onSubmit, students 
     });
   };
 
+  
   return (
     <form className="form" onSubmit={handleSubmit}>
       <div className="form-grid">

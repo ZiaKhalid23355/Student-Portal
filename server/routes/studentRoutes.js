@@ -1,64 +1,29 @@
 const express = require("express");
 const router = express.Router();
+const authMiddleware =
+  require("../middleware/authMiddleware");
 
-const Student = require("../models/Student");
+const {
+  createStudent,
+  getAllStudents,
+  getStudentById,
+  updateStudent,
+  deleteStudent,
+} = require("../controllers/studentController");
 
 // CREATE Student
-router.post("/", async (req, res) => {
-  try {
-    const student = await Student.create(req.body);
-    res.status(201).json(student);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-});
+router.post("/", createStudent);
 
 // READ All Students
-router.get("/", async (req, res) => {
-  try {
-    const students = await Student.find();
-    res.json(students);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-});
+router.get("/", authMiddleware, getAllStudents);
 
 // READ One Student
-router.get("/:id", async (req, res) => {
-  try {
-    const student = await Student.findById(req.params.id);
-    res.json(student);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-});
+router.get("/:id", authMiddleware, getStudentById);
 
 // UPDATE Student
-router.put("/:id", async (req, res) => {
-  try {
-    const student = await Student.findByIdAndUpdate(
-      req.params.id,
-      req.body,
-      { new: true }
-    );
-
-    res.json(student);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-});
+router.put("/:id", authMiddleware, updateStudent);
 
 // DELETE Student
-router.delete("/:id", async (req, res) => {
-  try {
-    await Student.findByIdAndDelete(req.params.id);
-
-    res.json({
-      message: "Student deleted successfully",
-    });
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-});
+router.delete("/:id", authMiddleware, deleteStudent);
 
 module.exports = router;

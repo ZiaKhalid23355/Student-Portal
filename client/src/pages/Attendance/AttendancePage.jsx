@@ -6,6 +6,7 @@ import DataState from "../../components/common/DataState";
 import Modal from "../../components/common/Modal";
 import PageHeader from "../../components/common/PageHeader";
 import useResource from "../../hooks/useResource";
+import "../../styles/all.css";
 import { attendanceApi, studentsApi } from "../../services/api";
 
 function AttendancePage() {
@@ -15,6 +16,8 @@ function AttendancePage() {
     isLoading,
     load,
   } = useResource(attendanceApi);
+
+
   const { data: students } = useResource(studentsApi);
   const [query, setQuery] = useState("");
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -23,6 +26,7 @@ function AttendancePage() {
   const [isSaving, setIsSaving] = useState(false);
   const [actionError, setActionError] = useState("");
   const [notice, setNotice] = useState("");
+
 
   const filteredRecords = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -35,11 +39,14 @@ function AttendancePage() {
     );
   }, [query, records]);
 
+
+
   const openCreateForm = () => {
     setSelectedRecord(null);
     setActionError("");
     setIsFormOpen(true);
   };
+
 
   const openEditForm = (record) => {
     setSelectedRecord(record);
@@ -47,10 +54,14 @@ function AttendancePage() {
     setIsFormOpen(true);
   };
 
+
   const handleSave = async (payload) => {
     setIsSaving(true);
     setActionError("");
 
+
+
+    
     try {
       if (selectedRecord) {
         await attendanceApi.update(selectedRecord._id, payload);
@@ -84,7 +95,7 @@ function AttendancePage() {
       setIsSaving(false);
     }
   };
-
+  
   return (
     <div className="page">
       <PageHeader

@@ -1,92 +1,27 @@
 const express = require("express");
 const router = express.Router();
 
-const Attendance = require("../models/Attendance");
-
+const {
+  createAttendance,
+  getAllAttendance,
+  getAttendanceById,
+  updateAttendance,
+  deleteAttendance,
+} = require("../controllers/attendanceController");
 
 // CREATE Attendance
-router.post("/", async (req, res) => {
-  try {
-    const attendance = await Attendance.create(
-      req.body
-    );
-
-    res.status(201).json(attendance);
-  } catch (error) {
-    res.status(500).json({
-      message: error.message,
-    });
-  }
-});
-
+router.post("/", createAttendance);
 
 // READ All Attendance
-router.get("/", async (req, res) => {
-  try {
-    const attendance = await Attendance.find();
-
-    res.json(attendance);
-  } catch (error) {
-    res.status(500).json({
-      message: error.message,
-    });
-  }
-});
-
+router.get("/", getAllAttendance);
 
 // READ One Attendance Record
-router.get("/:id", async (req, res) => {
-  try {
-    const attendance = await Attendance.findById(
-      req.params.id
-    );
-
-    res.json(attendance);
-  } catch (error) {
-    res.status(500).json({
-      message: error.message,
-    });
-  }
-});
-
+router.get("/:id", getAttendanceById);
 
 // UPDATE Attendance
-router.put("/:id", async (req, res) => {
-  try {
-    const attendance =
-      await Attendance.findByIdAndUpdate(
-        req.params.id,
-        req.body,
-        {
-          new: true,
-        }
-      );
-
-    res.json(attendance);
-  } catch (error) {
-    res.status(500).json({
-      message: error.message,
-    });
-  }
-});
-
+router.put("/:id", updateAttendance);
 
 // DELETE Attendance
-router.delete("/:id", async (req, res) => {
-  try {
-    await Attendance.findByIdAndDelete(
-      req.params.id
-    );
-
-    res.json({
-      message:
-        "Attendance deleted successfully",
-    });
-  } catch (error) {
-    res.status(500).json({
-      message: error.message,
-    });
-  }
-});
+router.delete("/:id", deleteAttendance);
 
 module.exports = router;

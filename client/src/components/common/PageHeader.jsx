@@ -1,3 +1,5 @@
+import "../../styles/all.css";
+
 function PageHeader({ action, description, eyebrow, title }) {
   return (
     <header className="page-header">

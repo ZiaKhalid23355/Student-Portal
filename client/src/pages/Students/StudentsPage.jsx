@@ -6,6 +6,7 @@ import PageHeader from "../../components/common/PageHeader";
 import StudentForm from "../../components/students/StudentForm";
 import StudentTable from "../../components/students/StudentTable";
 import useResource from "../../hooks/useResource";
+import "../../styles/all.css";
 import { studentsApi } from "../../services/api";
 
 function StudentsPage() {

@@ -1,3 +1,4 @@
+import "../../styles/all.css";
 import { Pencil, Trash2 } from "lucide-react";
 
 function getStatusClass(status = "") {

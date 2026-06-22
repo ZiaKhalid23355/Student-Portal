@@ -16,6 +16,7 @@ import {
 import DataState from "../../components/common/DataState";
 import PageHeader from "../../components/common/PageHeader";
 import useResource from "../../hooks/useResource";
+import "../../styles/all.css";
 import { attendanceApi, studentsApi } from "../../services/api";
 
 const chartColors = ["#2f6b57", "#e27d60", "#d7a93f", "#6487a8", "#8773a7"];

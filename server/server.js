@@ -21,8 +21,6 @@ const app = express();
 
 
 
-
-
 // Middleware
 app.use(cors());
 app.use(express.json());
@@ -33,19 +31,9 @@ app.use(express.json());
 
 // Student Routes
 app.use("/api/students", studentRoutes);
-app.use("/api/attendance",attendanceRoutes);
-app.use("/api/Routes",userRoutes);
-
-
-
-
-
-
-
-
-
-
-
+app.use("/api/attendance", attendanceRoutes);
+// Mount user routes at /api/users to follow REST conventions
+app.use("/api/users", userRoutes);
 
 
 

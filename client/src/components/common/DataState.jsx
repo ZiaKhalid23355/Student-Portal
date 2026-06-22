@@ -1,3 +1,4 @@
+import "../../styles/all.css";
 import { AlertCircle, Inbox, LoaderCircle } from "lucide-react";
 
 function DataState({ action, message, type = "empty" }) {

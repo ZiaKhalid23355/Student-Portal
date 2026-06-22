@@ -1,3 +1,4 @@
+import "../../styles/all.css";
 import { Mail, Pencil, Trash2 } from "lucide-react";
 
 function getInitials(name = "") {
