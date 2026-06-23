@@ -19,7 +19,13 @@ export function AuthProvider({ children }) {
     setToken(newToken);
   };
 
+  // Clear the stored JWT and update auth state.
+  // This ensures the token is removed from localStorage and
+  // the app no longer considers the user authenticated.
   const logout = () => {
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem('token');
+    }
     setToken(null);
   };
 

@@ -3,14 +3,15 @@ const jwt = require("jsonwebtoken");
 // Authentication middleware to verify JWT token
 const authMiddleware = (req, res, next) => {
   try {
-    const token = req.header("Authorization");
+    const authHeader = req.header("Authorization");
 
-    if (!token) {
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
       return res.status(401).json({
-        message: "Access denied. No token provided.",
+        message: "Access denied. No valid token provided.",
       });
     }
 
+    const token = authHeader.split(" ")[1]; // Remove "Bearer " prefix
 
 
 // Verify the token using the same secret key used during token generation

@@ -86,7 +86,10 @@ img {
   border: 0;
 }
 
-/* App Shell */
+
+/* ====================================
+   APPSHELL - AppShell.jsx
+==================================== */
 
 .app-shell {
   display: grid;
@@ -251,7 +254,10 @@ img {
   display: none;
 }
 
-/* Page Layout */
+/* ====================================
+   SHARED PAGE LAYOUT
+   PageHeader.jsx / Common Layout
+==================================== */
 
 .page {
   display: grid;
@@ -318,7 +324,10 @@ img {
   font-weight: 700;
 }
 
-/* Metrics and dashboard cards */
+/* ====================================
+   FACULTY DASHBOARD
+   FacultyDashboard.jsx
+==================================== */
 
 .metric-grid {
   display: grid;
@@ -448,7 +457,10 @@ img {
   color: var(--text);
 }
 
-/* Data panels and tables */
+/* ====================================
+   STUDENTS PAGE & ATTENDANCE PAGE
+   StudentsPage.jsx / AttendancePage.jsx
+==================================== */
 
 .data-panel {
   display: grid;
@@ -713,7 +725,9 @@ img {
   font-weight: 600;
 }
 
-/* Modals */
+/* ====================================
+   MODALS
+==================================== */
 
 .modal-backdrop {
   position: fixed;
@@ -754,7 +768,10 @@ img {
   color: var(--text-muted);
 }
 
-/* Data states */
+/* ====================================
+   DATA STATES
+   DataState.jsx
+==================================== */
 
 .data-state {
   display: grid;
@@ -815,7 +832,9 @@ img {
 .status-badge--danger { background: #b91c1c; }
 .status-badge--neutral { background: #475569; }
 
-/* Responsive layouts */
+/* ====================================
+   RESPONSIVE BREAKPOINTS
+==================================== */
 
 @media (max-width: 1180px) {
   .app-shell {
@@ -982,5 +1001,357 @@ img {
   .topbar {
     flex-direction: column;
     align-items: stretch;
+  }
+}
+
+/* ====================================
+   LANDING PAGE
+   LandingPage.jsx
+==================================== */
+
+.landing-page {
+min-height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+background: linear-gradient(
+135deg,
+#f4f7f5 0%,
+#eef3f1 100%
+);
+padding: 2rem;
+}
+
+.landing-card {
+width: 100%;
+max-width: 1000px;
+background: #ffffff;
+border-radius: 20px;
+padding: 3rem;
+box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+text-align: center;
+}
+
+.landing-title {
+font-size: 2.5rem;
+margin-bottom: 0.75rem;
+color: #22332b;
+}
+
+.landing-subtitle {
+color: #66716b;
+margin-bottom: 3rem;
+font-size: 1.05rem;
+}
+
+.portal-grid {
+display: grid;
+grid-template-columns: repeat(
+auto-fit,
+minmax(320px, 1fr)
+);
+gap: 2rem;
+}
+
+.portal-card {
+background: #fafbfa;
+border: 1px solid #e5e8e6;
+border-radius: 16px;
+padding: 2rem;
+transition: transform 0.2s ease;
+}
+
+.portal-card:hover {
+transform: translateY(-4px);
+}
+
+.portal-card h2 {
+color: #22332b;
+margin-bottom: 1rem;
+}
+
+.portal-card p {
+color: #66716b;
+line-height: 1.6;
+margin-bottom: 1.5rem;
+}
+
+.portal-button {
+width: 100%;
+border: none;
+border-radius: 12px;
+padding: 0.9rem 1rem;
+background: #2f6b57;
+color: white;
+font-size: 1rem;
+font-weight: 600;
+cursor: pointer;
+transition: background 0.2s ease;
+}
+
+.portal-button:hover {
+background: #255544;
+}
+
+@media (max-width: 768px) {
+.landing-card {
+padding: 2rem;
+}
+
+.landing-title {
+font-size: 2rem;
+}
+}
+
+
+/* ====================================
+   STUDENT DASHBOARD
+   StudentDashboard.jsx
+==================================== */
+
+.student-course-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.student-course-list li {
+  padding: 12px 0;
+  border-bottom: 1px solid #e7e8e3;
+}
+
+.student-attendance-card {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.student-attendance-card h3 {
+  font-size: 3rem;
+  margin: 0;
+  color: #2f6b57;
+}
+
+.student-attendance-card p {
+  color: #66716b;
+  margin-top: 0.5rem;
+}
+
+.student-profile p {
+  margin: 0.75rem 0;
+}
+
+.student-announcements {
+  padding-left: 1.2rem;
+}
+
+.student-announcements li {
+  margin-bottom: 0.75rem;
+}
+
+
+
+/* ====================================
+   AUTHENTICATION PAGES
+   LoginPage.jsx / RegisterPage.jsx
+==================================== */
+
+/* Shared auth page styles moved from LoginPage.jsx and RegisterPage.jsx.
+   This keeps component files focused on React logic and preserves existing page styling.
+*/
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  background: radial-gradient(circle at top left, rgba(75, 123, 236, 0.2), transparent 25%),
+    radial-gradient(circle at bottom right, rgba(88, 214, 141, 0.2), transparent 20%),
+    linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #f8fafc;
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+.login-card {
+  width: min(520px, 100%);
+  background: rgba(15, 23, 42, 0.96);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  box-shadow: 0 40px 80px rgba(15, 23, 42, 0.35);
+  border-radius: 24px;
+  padding: 36px;
+  backdrop-filter: blur(16px);
+}
+
+.brand-section {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.brand-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #4f46e5, #38bdf8);
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  box-shadow: 0 16px 32px rgba(56, 189, 248, 0.18);
+}
+
+.login-card h1 {
+  margin: 0;
+  font-size: 1.9rem;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.brand-section p {
+  margin: 6px 0 0;
+  color: #cbd5e1;
+  line-height: 1.6;
+}
+
+.login-form {
+  display: grid;
+  gap: 18px;
+}
+
+.form-group {
+  display: grid;
+  gap: 8px;
+}
+
+.login-page label {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+}
+
+.login-page input[type="text"],
+.login-page input[type="email"],
+.login-page input[type="password"] {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(15, 23, 42, 0.85);
+  color: #f8fafc;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  font-size: 1rem;
+}
+
+.login-page input[type="text"]:focus,
+.login-page input[type="email"]:focus,
+.login-page input[type="password"]:focus {
+  border-color: rgba(56, 189, 248, 0.9);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.12);
+}
+
+.login-page .row {
+  display: flex;
+  align-items: center;
+}
+
+.login-page .space-between {
+  justify-content: space-between;
+}
+
+.login-page .checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+.login-page .checkbox-label input {
+  width: 16px;
+  height: 16px;
+  accent-color: #38bdf8;
+}
+
+.login-page .secondary-link {
+  background: transparent;
+  border: none;
+  color: #60a5fa;
+  font-size: 0.95rem;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.login-page .secondary-link:hover {
+  color: #93c5fd;
+}
+
+.login-page .primary-button {
+  width: 100%;
+  padding: 14px 0;
+  border: none;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 14px 30px rgba(56, 189, 248, 0.2);
+}
+
+.login-page .primary-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 35px rgba(56, 189, 248, 0.24);
+}
+
+.login-page .login-footer {
+  margin-top: 28px;
+  color: #94a3b8;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.login-page .error-box,
+.login-page .error-message {
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: rgba(220, 38, 38, 0.12);
+  color: #fee2e2;
+  border: 1px solid rgba(248, 113, 113, 0.18);
+}
+
+.login-page .success-box {
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: rgba(16, 185, 129, 0.12);
+  color: #a7f3d0;
+  border: 1px solid rgba(52, 211, 153, 0.18);
+}
+
+@media (max-width: 540px) {
+  .login-card {
+    padding: 28px 22px;
+  }
+
+  .brand-section {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .space-between {
+    justify-content: flex-start;
+  }
+
+  .secondary-link {
+    text-align: left;
   }
 }

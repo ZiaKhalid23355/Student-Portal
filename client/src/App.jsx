@@ -1,57 +1,95 @@
 ﻿import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+
 import "./styles/App.css";
 import "./styles/all.css";
-import AppShell from "./components/common/AppShell";
-import DashboardPage from "./pages/Dashboard/DashboardPage";
-import StudentsPage from "./pages/Students/StudentsPage";
-import AttendancePage from "./pages/Attendance/AttendancePage";
-import LoginPage from "./pages/Authentication/LoginPage";
-import RegisterPage from "./pages/Authentication/RegisterPage";
+
 import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/common/ProtectedRoute";
 
+import FacultyAppShell from "./components/common/FacultyAppShell";
+import StudentAppShell from "./components/common/StudentAppShell";
+
+import LandingPage from "./pages/HomePage/LandingPage";
+
+import LoginPage from "./pages/Authentication/LoginPage";
+import RegisterPage from "./pages/Authentication/RegisterPage";
+
+import FacultyDashboard from "./pages/Dashboard/FacultyDashboard";
+import StudentDashboard from "./pages/Dashboard/StudentDashboard";
+
+import StudentsPage from "./pages/Students/StudentsPage";
+import AttendancePage from "./pages/Attendance/AttendancePage";
+
+import Profile from "./components/students/Profile";
+
 function App() {
-  return (
-    <AuthProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
+return ( <AuthProvider> <BrowserRouter> <Routes>
 
-          <Route path="/" element={<AppShell />}>
-            <Route
-              path="dashboard"
-              element={
-                <ProtectedRoute>
-                  <DashboardPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="students"
-              element={
-                <ProtectedRoute>
-                  <StudentsPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="attendance"
-              element={
-                <ProtectedRoute>
-                  <AttendancePage />
-                </ProtectedRoute>
-              }
-            />
-            <Route index element={<Navigate to="/dashboard" replace />} />
-          </Route>
+      {/* Public Routes */}
+      <Route path="/" element={<LandingPage />} />
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/register" element={<RegisterPage />} />
 
-          {/* Unknown routes -> login */}
-          <Route path="*" element={<Navigate to="/login" replace />} />
-        </Routes>
-      </BrowserRouter>
-    </AuthProvider>
-  );
+      {/* ====================================
+          FACULTY ROUTES
+      ==================================== */}
+      <Route
+        path="/faculty"
+        element={
+          <ProtectedRoute>
+            <FacultyAppShell />
+          </ProtectedRoute>
+        }
+      >
+        <Route
+          path="dashboard"
+          element={<FacultyDashboard />}
+        />
+
+        <Route
+          path="students"
+          element={<StudentsPage />}
+        />
+
+        <Route
+          path="attendance"
+          element={<AttendancePage />}
+        />
+      </Route>
+
+      {/* ====================================
+          STUDENT ROUTES
+      ==================================== */}
+      <Route
+        path="/student"
+        element={
+          <ProtectedRoute>
+            <StudentAppShell />
+          </ProtectedRoute>
+        }
+      >
+        <Route
+          path="dashboard"
+          element={<StudentDashboard />}
+        />
+
+        <Route
+          path="profile"
+          element={<Profile />}
+        />
+      </Route>
+
+      {/* Unknown Routes */}
+      <Route
+        path="*"
+        element={<Navigate to="/" replace />}
+      />
+
+    </Routes>
+  </BrowserRouter>
+</AuthProvider>
+
+);
 }
 
 export default App;
