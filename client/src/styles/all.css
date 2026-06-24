@@ -1021,25 +1021,33 @@ background: linear-gradient(
 );
 padding: 2rem;
 }
-
 .landing-card {
-width: 100%;
-max-width: 1000px;
-background: #ffffff;
-border-radius: 20px;
-padding: 3rem;
-box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
-text-align: center;
+  width: 100%;
+  max-width: 1000px;
+
+  background: rgba(255, 255, 255, 0.15);
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  border-radius: 20px;
+  padding: 3rem;
+
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+
+  text-align: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .landing-title {
 font-size: 2.5rem;
 margin-bottom: 0.75rem;
-color: #22332b;
+color: #ffffff;
 }
 
 .landing-subtitle {
-color: #66716b;
+color: #ffffff;
 margin-bottom: 3rem;
 font-size: 1.05rem;
 }
@@ -1053,25 +1061,25 @@ minmax(320px, 1fr)
 gap: 2rem;
 }
 
-.portal-card {
-background: #fafbfa;
+/* .portal-card {
+background: #fafafa;
 border: 1px solid #e5e8e6;
 border-radius: 16px;
 padding: 2rem;
 transition: transform 0.2s ease;
-}
+} */
 
 .portal-card:hover {
 transform: translateY(-4px);
 }
 
 .portal-card h2 {
-color: #22332b;
+color: #ffffff;
 margin-bottom: 1rem;
 }
 
 .portal-card p {
-color: #66716b;
+color: #b9b9b9;
 line-height: 1.6;
 margin-bottom: 1.5rem;
 }
@@ -1165,21 +1173,40 @@ font-size: 2rem;
   align-items: center;
   justify-content: center;
   padding: 32px;
-  background: radial-gradient(circle at top left, rgba(75, 123, 236, 0.2), transparent 25%),
-    radial-gradient(circle at bottom right, rgba(88, 214, 141, 0.2), transparent 20%),
-    linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-  color: #f8fafc;
+
+  background:
+    radial-gradient(circle at top left,
+      rgba(255, 255, 255, 0.18),
+      transparent 30%),
+    radial-gradient(circle at bottom right,
+      rgba(255, 255, 255, 0.12),
+      transparent 25%),
+    linear-gradient(
+      135deg,
+      #1e293b 0%,
+      #334155 35%,
+      #475569 70%,
+      #64748b 100%
+    );
+
+  color: #ffffff;
   font-family: "Inter", "Segoe UI", sans-serif;
 }
 
 .login-card {
   width: min(520px, 100%);
-  background: rgba(15, 23, 42, 0.96);
-  border: 1px solid rgba(148, 163, 184, 0.15);
-  box-shadow: 0 40px 80px rgba(15, 23, 42, 0.35);
+
+  background: rgba(255, 255, 255, 0.12);
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+
   border-radius: 24px;
   padding: 36px;
-  backdrop-filter: blur(16px);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .brand-section {

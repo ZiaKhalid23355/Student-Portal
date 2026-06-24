@@ -45,7 +45,9 @@ const courses = [
 "Software Engineering",
 ];
 
-return ( <div className="page"> <PageHeader
+return ( 
+
+<div className="page"> <PageHeader
      eyebrow="Student Portal"
      title="Welcome Back"
      description="Track your academic progress, courses, attendance and upcoming activities."
