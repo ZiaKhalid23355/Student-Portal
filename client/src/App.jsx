@@ -13,6 +13,7 @@ import LandingPage from "./pages/HomePage/LandingPage";
 
 import LoginPage from "./pages/Authentication/LoginPage";
 import RegisterPage from "./pages/Authentication/RegisterPage";
+import DemoLoginPage from "./pages/Authentication/DemoLoginPage";
 
 import FacultyDashboard from "./pages/Dashboard/FacultyDashboard";
 import StudentDashboard from "./pages/Dashboard/StudentDashboard";
@@ -29,6 +30,7 @@ return ( <AuthProvider> <BrowserRouter> <Routes>
       <Route path="/" element={<LandingPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
+      <Route path="/demo/:role" element={<DemoLoginPage />} />
 
       {/* ====================================
           FACULTY ROUTES

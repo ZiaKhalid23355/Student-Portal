@@ -6,17 +6,12 @@ import { useNavigate, useLocation, Link } from "react-router-dom";
 import AuthContext from "../../context/AuthContext";
 import { dashboardFor } from "../../services/roles";
 import { authApi } from "../../services/api";
+import { isDemoMode } from "../../services/demo";
+import useDemoLogin from "../../hooks/useDemoLogin";
 import "../../styles/all.css";
 
-// Demo accounts for the live demo (created by the server's demo seed).
-// Shown only when VITE_DEMO_MODE=true.
-const showDemoAccounts = import.meta.env.VITE_DEMO_MODE === "true";
-const demoAccounts = [
-  { label: "Faculty demo", email: "faculty@demo.com", password: "demo1234" },
-  { label: "Student demo", email: "student@demo.com", password: "demo1234" },
-];
-
 const LoginPage = () => {
+  const demo = useDemoLogin();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -86,24 +81,25 @@ const LoginPage = () => {
           </div>
         </div>
 
-        {showDemoAccounts && (
+        {isDemoMode && (
           <div className="success-box" role="note" style={{ marginBottom: "16px" }}>
-            <strong>Try the demo:</strong> pick an account to fill in the login form.
-            <div className="row" style={{ gap: "8px", marginTop: "8px", flexWrap: "wrap" }}>
-              {demoAccounts.map((account) => (
+            <strong>Just looking around?</strong> Open a demo account in one click.
+            <div className="row" style={{ gap: "12px", marginTop: "8px", flexWrap: "wrap" }}>
+              {["faculty", "student"].map((role) => (
                 <button
-                  key={account.email}
+                  key={role}
                   type="button"
                   className="secondary-link"
-                  onClick={() => {
-                    setEmail(account.email);
-                    setPassword(account.password);
-                  }}
+                  disabled={Boolean(demo.loadingRole)}
+                  onClick={() => demo.signInAsDemo(role)}
                 >
-                  {account.label}
+                  {demo.loadingRole === role
+                    ? "Signing in..."
+                    : `Enter as ${role === "faculty" ? "Faculty" : "Student"} (demo)`}
                 </button>
               ))}
             </div>
+            {demo.error && <div className="error-message" role="alert">{demo.error}</div>}
           </div>
         )}
 

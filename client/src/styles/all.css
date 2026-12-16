@@ -1101,6 +1101,22 @@ transition: background 0.2s ease;
 background: #255544;
 }
 
+/* Live demo button under each portal's login button */
+.portal-button--demo {
+margin-top: 0.75rem;
+background: transparent;
+border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.portal-button--demo:hover {
+background: rgba(255, 255, 255, 0.15);
+}
+
+.portal-button:disabled {
+opacity: 0.7;
+cursor: wait;
+}
+
 @media (max-width: 768px) {
 .landing-card {
 padding: 2rem;

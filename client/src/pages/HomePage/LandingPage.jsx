@@ -1,10 +1,13 @@
 import facultyImage from "../../assets/Faculty_Student_Login_Page.jpg";
 import React from "react";
 import { useNavigate } from "react-router-dom";
+import useDemoLogin from "../../hooks/useDemoLogin";
+import { isDemoMode } from "../../services/demo";
 import "../../styles/all.css";
 
 export default function LandingPage() {
   const navigate = useNavigate();
+  const demo = useDemoLogin();
 
   const handleFacultyPortal = () => {
     localStorage.setItem("portalRole", "faculty");
@@ -15,6 +18,19 @@ export default function LandingPage() {
     localStorage.setItem("portalRole", "student");
     navigate("/login");
   };
+
+  // Live demo only: skip typing credentials and open the portal directly
+  const demoButton = (role) =>
+    isDemoMode && (
+      <button
+        className="portal-button portal-button--demo"
+        type="button"
+        disabled={Boolean(demo.loadingRole)}
+        onClick={() => demo.signInAsDemo(role)}
+      >
+        {demo.loadingRole === role ? "Opening demo..." : "Try the demo instantly"}
+      </button>
+    );
 
   return (
     <div
@@ -52,6 +68,8 @@ export default function LandingPage() {
             >
               Faculty Login
             </button>
+
+            {demoButton("faculty")}
           </div>
 
           <div className="portal-card">
@@ -68,8 +86,16 @@ export default function LandingPage() {
             >
               Student Login
             </button>
+
+            {demoButton("student")}
           </div>
         </div>
+
+        {demo.error && (
+          <p className="landing-subtitle" role="alert">
+            {demo.error}
+          </p>
+        )}
       </div>
     </div>
   );

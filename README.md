@@ -2,12 +2,17 @@
 
 **Live demo:** https://zia-student-portal.vercel.app
 
+**Open a portal in one click (no typing):**
+[Faculty portal demo](https://zia-student-portal.vercel.app/demo/faculty) · [Student portal demo](https://zia-student-portal.vercel.app/demo/student)
+
+The landing page and login page also have one-click demo buttons. They sign in with these demo accounts behind the scenes, so the server's normal login and role checks still apply:
+
 | Demo account | Email | Password |
 | --- | --- | --- |
 | Faculty | `faculty@demo.com` | `demo1234` |
 | Student | `student@demo.com` | `demo1234` |
 
-The login page has buttons that fill these in for you. You can also register your own account, which is always a student account.
+You can also register your own account, which is always a student account.
 
 ## Overview
 
