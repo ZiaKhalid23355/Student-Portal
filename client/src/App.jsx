@@ -36,7 +36,7 @@ return ( <AuthProvider> <BrowserRouter> <Routes>
       <Route
         path="/faculty"
         element={
-          <ProtectedRoute>
+          <ProtectedRoute role="faculty">
             <FacultyAppShell />
           </ProtectedRoute>
         }
@@ -63,7 +63,7 @@ return ( <AuthProvider> <BrowserRouter> <Routes>
       <Route
         path="/student"
         element={
-          <ProtectedRoute>
+          <ProtectedRoute role="student">
             <StudentAppShell />
           </ProtectedRoute>
         }

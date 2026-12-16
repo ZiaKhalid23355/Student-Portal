@@ -1,4 +1,8 @@
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+// In development the API runs separately on port 5000.
+// In production the frontend and API are deployed together, so "/api" is enough.
+const API_URL =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV ? "http://localhost:5000/api" : "/api");
 
 
 
@@ -20,6 +24,13 @@ async function request(path, options = {}) {
 
 
   const data = await response.json().catch(() => null);
+
+  // The token was rejected (expired or invalid): clear it and send the
+  // user back to the login page instead of showing a broken screen.
+  if (response.status === 401 && token && path !== "/users/login") {
+    localStorage.removeItem("token");
+    window.location.assign("/login");
+  }
 
   if (!response.ok) {
     throw new Error(data?.message || "Something went wrong. Please try again.");

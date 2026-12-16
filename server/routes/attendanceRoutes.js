@@ -1,5 +1,9 @@
 const express = require("express");
 const router = express.Router();
+const authMiddleware =
+  require("../middleware/authMiddleware");
+const authorizeRoles =
+  require("../middleware/roleMiddleware");
 
 const {
   createAttendance,
@@ -8,6 +12,9 @@ const {
   updateAttendance,
   deleteAttendance,
 } = require("../controllers/attendanceController");
+
+// Every attendance route needs a logged-in faculty member.
+router.use(authMiddleware, authorizeRoles("faculty"));
 
 // CREATE Attendance
 router.post("/", createAttendance);

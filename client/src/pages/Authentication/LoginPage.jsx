@@ -4,8 +4,17 @@
 import React, { useState, useEffect, useContext } from "react";
 import { useNavigate, useLocation, Link } from "react-router-dom";
 import AuthContext from "../../context/AuthContext";
+import { dashboardFor } from "../../services/roles";
 import { authApi } from "../../services/api";
 import "../../styles/all.css";
+
+// Demo accounts for the live demo (created by the server's demo seed).
+// Shown only when VITE_DEMO_MODE=true.
+const showDemoAccounts = import.meta.env.VITE_DEMO_MODE === "true";
+const demoAccounts = [
+  { label: "Faculty demo", email: "faculty@demo.com", password: "demo1234" },
+  { label: "Student demo", email: "student@demo.com", password: "demo1234" },
+];
 
 const LoginPage = () => {
   const [email, setEmail] = useState("");
@@ -55,15 +64,9 @@ const LoginPage = () => {
       // Show success in console.
       console.log("Login successful");
 
-      // Redirect to dashboard after successful login.
-      const portalRole =
-  localStorage.getItem("portalRole");
-
-if (portalRole === "faculty") {
-  navigate("/faculty/dashboard");
-} else {
-  navigate("/student/dashboard");
-}
+      // Redirect to the dashboard for the role the SERVER says this user has,
+      // not the portal button they clicked, so a student can't open the faculty portal.
+      navigate(dashboardFor(data.user?.role));
 
     } catch (err) {
       setError(err.message || "An unexpected error occurred");
@@ -82,6 +85,27 @@ if (portalRole === "faculty") {
             <p>Please enter your credentials to access your account.</p>
           </div>
         </div>
+
+        {showDemoAccounts && (
+          <div className="success-box" role="note" style={{ marginBottom: "16px" }}>
+            <strong>Try the demo:</strong> pick an account to fill in the login form.
+            <div className="row" style={{ gap: "8px", marginTop: "8px", flexWrap: "wrap" }}>
+              {demoAccounts.map((account) => (
+                <button
+                  key={account.email}
+                  type="button"
+                  className="secondary-link"
+                  onClick={() => {
+                    setEmail(account.email);
+                    setPassword(account.password);
+                  }}
+                >
+                  {account.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
         <form className="login-form" onSubmit={handleSubmit}>
           <div className="form-group">

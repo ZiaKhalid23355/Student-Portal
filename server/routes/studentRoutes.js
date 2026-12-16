@@ -2,6 +2,8 @@ const express = require("express");
 const router = express.Router();
 const authMiddleware =
   require("../middleware/authMiddleware");
+const authorizeRoles =
+  require("../middleware/roleMiddleware");
 
 const {
   createStudent,
@@ -11,19 +13,22 @@ const {
   deleteStudent,
 } = require("../controllers/studentController");
 
+// Every student route needs a logged-in faculty member.
+router.use(authMiddleware, authorizeRoles("faculty"));
+
 // CREATE Student
 router.post("/", createStudent);
 
 // READ All Students
-router.get("/", authMiddleware, getAllStudents);
+router.get("/", getAllStudents);
 
 // READ One Student
-router.get("/:id", authMiddleware, getStudentById);
+router.get("/:id", getStudentById);
 
 // UPDATE Student
-router.put("/:id", authMiddleware, updateStudent);
+router.put("/:id", updateStudent);
 
 // DELETE Student
-router.delete("/:id", authMiddleware, deleteStudent);
+router.delete("/:id", deleteStudent);
 
 module.exports = router;
