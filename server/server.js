@@ -1,58 +1,22 @@
-const express = require("express");
-const cors = require("cors");
+// Local entry point: loads .env, connects to MongoDB, then starts listening.
+// (On Vercel, api/index.js is used instead and nothing listens on a port.)
 const dotenv = require("dotenv");
-const connectDB = require("./config/db");
-
-
-
-const studentRoutes = require("./routes/studentRoutes");
-const attendanceRoutes = require("./routes/attendanceRoutes");
-const userRoutes = require("./routes/userRoutes");
-
-
-
 
 dotenv.config();
 
-connectDB();
-
-const app = express();
-
-
-
-
-// Middleware
-app.use(cors());
-app.use(express.json());
-
-
-
-
-
-// Student Routes
-app.use("/api/students", studentRoutes);
-app.use("/api/attendance", attendanceRoutes);
-// Mount user routes at /api/users to follow REST conventions
-app.use("/api/users", userRoutes);
-
-
-
-
-
-
-// Routes
-app.get("/", (req, res) => {
-  res.send("Backend is running!");
-});
-
-app.get("/api/test", (req, res) => {
-  res.json({
-    message: "Hello from backend",
-  });
-});
+const app = require("./app");
+const connectDB = require("./config/db");
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+connectDB()
+  .then(() => {
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  })
+  .catch((error) => {
+    console.error("Database Connection Failed");
+    console.error(error);
+    process.exit(1);
+  });
